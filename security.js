@@ -1,3 +1,5 @@
+// Public Supabase configuration (not a secret).
+localStorage.setItem(CFG, JSON.stringify({url:'https://rbejbioqkkcdtgdbujdf.supabase.co',key:'sb_publishable_fMFRAlSf18LkxzvRiJBBCQ_7wQPAZ3n'}));
 const gate=document.querySelector('#gate');
 function lock(){document.body.classList.add('locked');document.querySelector('#shell').inert=true;for(const d of document.querySelectorAll('dialog[open]:not(#settings)'))d.close()}
 function unlock(){document.body.classList.remove('locked');document.querySelector('#shell').inert=false}
