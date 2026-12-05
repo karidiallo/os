@@ -16,8 +16,8 @@ nutritionView=function(){return oldNutrition()+`<section class="panel op-panel">
 function fridgeForm(i){let x=opList('fridge')[i];formDialog(x?'Edit inventory':'Add inventory',[f('name','Product',x?.name,'text',true),f('quantity','Quantity',x?.quantity||'1','text',true),f('unit','Unit (pcs, g, ml)',x?.unit||'pcs'),f('expiry','Expiry date',x?.expiry,'date')],v=>{if(x)Object.assign(x,v);else opList('fridge').push({id:uid(),...v});opSave()})}function fridgeRemove(i){formDialog('Remove used item?',[],()=>{opList('fridge').splice(i,1);opSave()},'Remove')}
 function datedMeal(){formDialog('Log meal · '+nutritionDate,[f('slot','Meal type','Lunch'),f('name','Meal','','text',true),f('ingredients','Notes','','textarea')],v=>{data.meals.push({...v,day:nutritionDate});opSave()})}
 const oldStandard=standardView;standardView=function(){return oldStandard()+(active===5?outreachView():'')};
-const outreachRegions=['NA','Europe','APAC','Islands','SA','Africa','MENA','Other'];
-const regionNames={NA:'North America',Europe:'Europe',APAC:'Asia-Pacific',Islands:'Island markets',SA:'South America',Africa:'Africa',MENA:'Middle East & North Africa',Other:'Other',Unassigned:'Unassigned'};
+const outreachRegions=['PL','NA','Europe','APAC','Islands','SA','Africa','MENA','Other'];
+const regionNames={PL:'Poland',NA:'North America',Europe:'Europe',APAC:'Asia-Pacific',Islands:'Island markets',SA:'South America',Africa:'Africa',MENA:'Middle East & North Africa',Other:'Other',Unassigned:'Unassigned'};
 let outreachRegion=localStorage.getItem('mrx-outreach-region')||'NA', outreachTab='tracker', outreachPeriod='all';
 if(!outreachRegions.includes(outreachRegion))outreachRegion='NA';
 function setOutreachRegion(v){if(outreachRegions.includes(v)){outreachRegion=v;localStorage.setItem('mrx-outreach-region',v);render()}}
